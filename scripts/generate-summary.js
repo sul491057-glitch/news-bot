@@ -144,17 +144,17 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
 
   const basePromptSuffix = `
 
-请为以上新闻生成一份简洁的今日总结，包括：
-1. 今日最重要的技术趋势和热点（分点描述）
+请为以上新闻生成一份详实且有深度的今日总结，包括：
+1. 今日最重要的技术趋势和热点（尽量全面覆盖各个重点板块，包括 Google AI/开发者生态、OpenAI/Anthropic、GitHub 热门开源项目与重要论文，分点详述，每点给出具体项目名或技术细节，不要只挑三五条一笔带过）
 2. 值得关注的研究方向或突破
 3. 简要的分析或展望
 4. 对于开发者、研究人员、学生等不同角色，给出不同的建议和指导。
 
-要求：语言专业，并且要富含技术性，可以有趣味性，但要符合事实，要用通俗易懂的语言。用中文输出，600-1200字左右，根据实际情况调整。
+要求：语言专业，富含技术细节与干货，可以有趣味性，但要符合事实，用通俗易懂的语言。用中文输出，1200-2000字左右，根据实际情况充分展开。
 不要使用 GitHub @username 格式（会触发通知）；需要点名时请写全名或不带 @ 的用户名。`;
 
   const basePromptLength = basePromptPrefix.length + basePromptSuffix.length;
-  const MAX_TOTAL_LENGTH = 30000;
+  const MAX_TOTAL_LENGTH = 36000;
   const availableLength = MAX_TOTAL_LENGTH - basePromptLength;
 
   console.log(`   📏 基础提示词长度: ${basePromptLength} 字符`);

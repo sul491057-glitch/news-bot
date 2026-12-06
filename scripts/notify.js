@@ -31,10 +31,11 @@ function formatEmailHtml(title, content) {
     .replace(/^### (.+)$/gm, "<h3 style='margin:14px 0 6px;color:#1f2937;'>$1</h3>")
     .replace(/^## (.+)$/gm, "<h2 style='margin:18px 0 8px;color:#111827;border-bottom:1px solid #e5e7eb;padding-bottom:4px;'>$1</h2>")
     .replace(/^# (.+)$/gm, "<h1 style='margin:16px 0 10px;color:#111827;font-size:20px;'>$1</h1>")
+    .replace(/(https?:\/\/[^\s<]+)/g, "<a href='$1' style='color:#2563eb;text-decoration:none;'>$1</a>")
     .replace(/\n/g, "<br>");
 
   return `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#374151;line-height:1.7;font-size:15px;">
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#374151;line-height:1.7;font-size:15px;">
       <h2 style="color:#111827;margin-top:0;">${title}</h2>
       <div>${escaped}</div>
     </div>
@@ -112,7 +113,7 @@ async function sendEmail({ user, pass, to, host, port }, title, content) {
 /**
  * 发送可选的多渠道通知（零额外 Token 消耗）
  */
-export async function sendNotifications({ today, timeSlotLabel, summary, filename }) {
+export async function sendNotifications({ today, timeSlotLabel, summary, filename, md }) {
   const feishuWebhook = process.env.FEISHU_WEBHOOK;
   const tgBotToken = process.env.TG_BOT_TOKEN;
   const tgChatId = process.env.TG_CHAT_ID;
@@ -131,13 +132,14 @@ export async function sendNotifications({ today, timeSlotLabel, summary, filenam
   }
 
   const title = `📰 AI & 科研技术日报 (${today} ${timeSlotLabel})`;
-  const body = summary
+  const shortBody = summary
     ? `${summary}\n\n📄 完整归档：daily/${filename}`
     : `今日日报已生成（未启用或未成功生成 LLM 摘要），完整归档：daily/${filename}`;
+  const fullEmailBody = md || shortBody;
 
   if (feishuWebhook) {
     try {
-      await sendFeishu(feishuWebhook, title, body);
+      await sendFeishu(feishuWebhook, title, shortBody);
       console.log("✅ 飞书推送成功");
     } catch (err) {
       console.error("⚠️  飞书推送失败（不影响日报归档）:", err.message);
@@ -146,7 +148,7 @@ export async function sendNotifications({ today, timeSlotLabel, summary, filenam
 
   if (hasTelegram) {
     try {
-      await sendTelegram(tgBotToken, tgChatId, title, body);
+      await sendTelegram(tgBotToken, tgChatId, title, shortBody);
       console.log("✅ Telegram 推送成功");
     } catch (err) {
       console.error("⚠️  Telegram 推送失败（不影响日报归档）:", err.message);
@@ -158,7 +160,7 @@ export async function sendNotifications({ today, timeSlotLabel, summary, filenam
       await sendEmail(
         { user: emailUser, pass: emailPass, to: emailTo, host: emailHost, port: emailPort },
         title,
-        body
+        fullEmailBody
       );
       console.log(`✅ 邮件推送成功 -> ${emailTo}`);
     } catch (err) {

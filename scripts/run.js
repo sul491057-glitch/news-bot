@@ -168,7 +168,7 @@ console.log(`   📏 文件大小: ${fileSize} KB`);
 console.log(`⏰ 结束时间: ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}`);
 console.log(`${'='.repeat(60)}\n`);
 
-await sendNotifications({ today, timeSlotLabel, summary, filename });
+await sendNotifications({ today, timeSlotLabel, summary, filename, md });
 
 // 强制退出，确保脚本正常结束
 process.exit(0);
