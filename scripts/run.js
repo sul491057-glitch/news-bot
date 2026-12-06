@@ -8,6 +8,7 @@ import { fetchRSS } from "./fetch-rss.js";
 import { fetchArticleContent } from "./fetch-content.js";
 import { generateMarkdown } from "./generate-md.js";
 import { generateSummary } from "./generate-summary.js";
+import { sendNotifications } from "./notify.js";
 
 // 启用 dayjs 的 timezone 插件
 dayjs.extend(utc);
@@ -157,6 +158,8 @@ console.log(`   📄 文件路径: ${out}`);
 console.log(`   📏 文件大小: ${fileSize} KB`);
 console.log(`⏰ 结束时间: ${new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' })}`);
 console.log(`${'='.repeat(60)}\n`);
+
+await sendNotifications({ today, timeSlotLabel, summary, filename });
 
 // 强制退出，确保脚本正常结束
 process.exit(0);

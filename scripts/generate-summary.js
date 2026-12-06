@@ -1,6 +1,39 @@
 import OpenAI from "openai";
 
+const DEEPSEEK_API_URL = "https://api.deepseek.com";
 const SILICONFLOW_API_URL = "https://api.siliconflow.cn/v1";
+
+/**
+ * 解析 LLM 配置：优先使用 DEEPSEEK_API_KEY，其次兼容 LLM_API_KEY / SILICONFLOW_API_KEY
+ */
+function resolveLLMConfig() {
+  if (process.env.DEEPSEEK_API_KEY) {
+    return {
+      apiKey: process.env.DEEPSEEK_API_KEY,
+      baseURL: process.env.LLM_BASE_URL || DEEPSEEK_API_URL,
+      model: process.env.LLM_MODEL || "deepseek-chat",
+      isSiliconFlow: false,
+    };
+  }
+  if (process.env.LLM_API_KEY) {
+    const baseURL = process.env.LLM_BASE_URL || DEEPSEEK_API_URL;
+    return {
+      apiKey: process.env.LLM_API_KEY,
+      baseURL,
+      model: process.env.LLM_MODEL || "deepseek-chat",
+      isSiliconFlow: baseURL.includes("siliconflow"),
+    };
+  }
+  if (process.env.SILICONFLOW_API_KEY) {
+    return {
+      apiKey: process.env.SILICONFLOW_API_KEY,
+      baseURL: process.env.LLM_BASE_URL || SILICONFLOW_API_URL,
+      model: process.env.LLM_MODEL || "deepseek-ai/DeepSeek-V3.2",
+      isSiliconFlow: true,
+    };
+  }
+  return null;
+}
 
 /**
  * 延迟函数
@@ -12,10 +45,10 @@ function sleep(ms) {
 /**
  * 调用 LLM API 生成摘要（单次尝试）
  */
-async function callLLMAPI(client, prompt, attempt = 1) {
+async function callLLMAPI(client, llmConfig, prompt, attempt = 1) {
   try {
-    const response = await client.chat.completions.create({
-      model: "deepseek-ai/DeepSeek-V3.2",
+    const payload = {
+      model: llmConfig.model,
       messages: [
         {
           role: "user",
@@ -23,18 +56,21 @@ async function callLLMAPI(client, prompt, attempt = 1) {
         }
       ],
       stream: false,
-      max_tokens: 32767,
-      thinking_budget: 32767,
-      min_p: 0.05,
+      max_tokens: llmConfig.isSiliconFlow ? 32767 : 4096,
       temperature: 0.5,
       top_p: 0.7,
-      top_k: 50,
       frequency_penalty: 0.5,
       n: 1,
-      response_format: {
-        type: "text"
-      }
-    });
+    };
+
+    if (llmConfig.isSiliconFlow) {
+      payload.thinking_budget = 32767;
+      payload.min_p = 0.05;
+      payload.top_k = 50;
+      payload.response_format = { type: "text" };
+    }
+
+    const response = await client.chat.completions.create(payload);
 
     const summary = response.choices[0]?.message?.content?.trim();
     
@@ -83,17 +119,18 @@ async function callLLMAPI(client, prompt, attempt = 1) {
  * 带重试的 LLM 摘要生成
  */
 export async function generateSummary(newsData, timestamp, maxRetries = 5) {
-  const apiKey = process.env.SILICONFLOW_API_KEY;
-  
-  if (!apiKey) {
-    console.warn("⚠️  SILICONFLOW_API_KEY not set, skipping summary generation");
+  const llmConfig = resolveLLMConfig();
+
+  if (!llmConfig) {
+    console.warn("⚠️  DEEPSEEK_API_KEY / SILICONFLOW_API_KEY not set, skipping summary generation");
     return null;
   }
 
-  // 初始化 OpenAI 客户端，使用硅基流动的 API 端点
+  console.log(`   🤖 使用模型: ${llmConfig.model} (${llmConfig.baseURL})`);
+
   const client = new OpenAI({
-    apiKey: apiKey,
-    baseURL: SILICONFLOW_API_URL,
+    apiKey: llmConfig.apiKey,
+    baseURL: llmConfig.baseURL,
     timeout: 600000,  // 10分钟超时（600秒），允许LLM有足够时间生成长内容
     maxRetries: 0,   // 禁用 OpenAI SDK 自己的重试，我们自己控制
   });
@@ -241,7 +278,7 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
         }
         
         console.log(`   🔄 尝试生成摘要 (第 ${attempt}/${maxRetries} 次，使用截断后的 prompt)...`);
-        const summary = await callLLMAPI(client, truncatedPrompt, attempt);
+        const summary = await callLLMAPI(client, llmConfig, truncatedPrompt, attempt);
         console.log(`   ✅ 摘要生成成功 (${summary.length} 字符)`);
         return summary;
       } catch (error) {
@@ -269,7 +306,7 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
       }
       
       console.log(`   🔄 尝试生成摘要 (第 ${attempt}/${maxRetries} 次)...`);
-      const summary = await callLLMAPI(client, prompt, attempt);
+      const summary = await callLLMAPI(client, llmConfig, prompt, attempt);
       
       console.log(`   ✅ 摘要生成成功 (${summary.length} 字符)`);
       return summary;
