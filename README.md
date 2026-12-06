@@ -1,147 +1,77 @@
 # 📰 科研 & 技术热点日报机器人
 
-自动抓取每日热点新闻、市场信息的 GitHub Actions 机器人。
+基于 GitHub Actions 的自动化 AI & 科研技术日报系统：每日定时抓取一线实验室博客、GitHub 热门开源与前沿论文，调用 DeepSeek API 生成中文技术总结，并自动完成仓库 Markdown 归档、GitHub Issue 发布与多渠道消息推送。
 
 ## ✨ 功能特性
 
-- 🤖 **自动运行**：每天定时抓取热点新闻和技术资讯（UTC+8 09:00 和 21:00）
-- 📅 **每日存档**：自动生成 `daily/YYYY-MM-DD.md` 文件
-- 🔥 **多源聚合**：整合 arXiv、技术博客、Hacker News 等多个信息源
-- 📝 **结构化输出**：生成清晰的 Markdown 格式日报
-- 🧠 **AI 摘要**：使用硅基流动 GLM-4.7 模型生成今日新闻总结
-- 🎯 **精准分类**：包含 AI/LLM、Agent、RAG 等专业科研方向
+- 🤖 **全自动定时运行**：每天 **UTC+8 08:00**（UTC `00:00`）自动运行，支持 `workflow_dispatch` 手动触发
+- 📅 **双端存档阅读**：自动生成 `daily/YYYY-MM-DD-morning.md`（或 `-evening.md`）提交到仓库，并同步创建 GitHub Issue
+- 🔥 **高密度技术信源**：覆盖 OpenAI、Anthropic、Google（DeepMind / Research / AI Blog / Developers）、Hugging Face、GitHub Trending、Hacker News、Rust Blog 与 arXiv
+- 🧠 **多模型后端兼容**：优先使用 **DeepSeek 官方 API**（`deepseek-chat`），同时兼容硅基流动与任意 OpenAI 兼容接口（如本地 Ollama）
+- 📬 **可选多渠道推送（零额外 Token 消耗）**：支持 **QQ 邮箱 / 通用 SMTP**、**飞书群机器人**、**Telegram Bot**，未配置密钥时自动跳过
 
 ## 📂 项目结构
 
-```
+```text
 news-bot/
 ├── .github/
 │   └── workflows/
-│       └── daily.yml          # GitHub Actions 工作流
+│       └── daily.yml          # GitHub Actions 定时与推送工作流
 ├── scripts/
+│   ├── sources.js             # 信息源与全文抓取白名单配置
 │   ├── fetch-rss.js           # RSS 抓取模块
-│   ├── sources.js             # 信息源配置
-│   ├── generate-md.js         # Markdown 生成器
-│   ├── generate-summary.js    # LLM 摘要生成模块
-│   └── run.js                 # 主执行脚本
-├── daily/
-│   └── .gitkeep               # 保持目录结构
+│   ├── fetch-content.js       # 白名单站点全文提取模块
+│   ├── generate-summary.js    # LLM 摘要生成模块（DeepSeek / OpenAI 兼容）
+│   ├── generate-md.js         # Markdown 报告生成器
+│   ├── notify.js              # 多渠道推送模块（QQ 邮箱 / 飞书 / Telegram）
+│   └── run.js                 # 主执行入口
+├── daily/                     # 每日日报 Markdown 归档目录
 ├── package.json
 └── README.md
 ```
 
-## 🔌 信息源
+## 🔌 当前信息源
 
-### AI / LLM
-- **arXiv**：cs.AI, cs.LG, cs.CL（自然语言处理）
-- **官方博客**：OpenAI, DeepMind, Google Research
+- **AI / LLM**：`arXiv cs.AI`、`arXiv cs.LG`、`OpenAI Blog`、`Anthropic News`、`Anthropic Research`、`DeepMind`、`Google Research`、`Google AI Blog`、`Google Developers Blog`、`Hugging Face Blog`
+- **Agent / 智能体**：`Google News - AI Agents`
+- **RAG / 检索增强生成**：`arXiv cs.IR`、`Google News - RAG`
+- **LLM / 大语言模型**：`arXiv cs.CL`、`Google News - LLM`
+- **GitHub 热门开源**：`GitHub Trending (All)`、`GitHub Trending (Python)`
+- **计算机科学 / 软件工程**：`arXiv cs.SE`、`arXiv cs.DC`、`GitHub Blog`、`Rust Blog`、`Hacker News`
 
-### Agent / 智能体
-- **arXiv cs.AI**：AI 智能体研究
-- **Google News**：AI Agents 相关新闻
+## ⚙️ GitHub Secrets 配置
 
-### RAG / 检索增强生成
-- **arXiv**：cs.AI, cs.IR（信息检索）
-- **Google News**：RAG 相关新闻
+进入仓库 **Settings → Secrets and variables → Actions → New repository secret**：
 
-### LLM / 大语言模型
-- **arXiv cs.CL**：计算语言学
-- **Google News**：大语言模型研究动态
-- **OpenAI Blog**：官方更新
+### 1. 大模型密钥（必需其一）
+| Secret 名称 | 说明 |
+| :--- | :--- |
+| `DEEPSEEK_API_KEY` | **推荐**，DeepSeek 官方 API Key（默认调用 `https://api.deepseek.com` / `deepseek-chat`） |
+| `SILICONFLOW_API_KEY` | 备选，硅基流动 API Key |
+| `LLM_BASE_URL` / `LLM_MODEL` | 可选，自定义 OpenAI 兼容端点或模型名（如 `deepseek-flash` 或本地 Ollama） |
 
-### 技术社区
-- **GitHub Blog**：最新产品更新
-- **Hacker News**：技术风向标
-- **Rust Blog**：系统编程动态
+### 2. 消息推送（均可选，不填自动跳过）
+| Secret 名称 | 说明 |
+| :--- | :--- |
+| `EMAIL_USER` | 发件邮箱（如 `3386602775@qq.com`） |
+| `EMAIL_PASS` | 邮箱 SMTP 16 位独立授权码（QQ 邮箱在 设置 → 账号与安全 → 开启 POP3/SMTP 后获取） |
+| `EMAIL_TO` | 可选，收件邮箱（不填默认发给 `EMAIL_USER` 自己） |
+| `FEISHU_WEBHOOK` | 可选，飞书自定义群机器人 Webhook 地址 |
+| `TG_BOT_TOKEN` / `TG_CHAT_ID` | 可选，Telegram Bot Token 与目标 Chat ID |
 
-## 🚀 使用方法
-
-### 本地测试
+## 🚀 本地开发与测试
 
 ```bash
 # 安装依赖
 npm install
 
-# 运行脚本
+# 运行单元测试
+npm test
+
+# 本地试跑（PowerShell 示例）
+$env:DEEPSEEK_API_KEY="your-api-key"
 npm start
 ```
-
-### GitHub Actions
-
-工作流会在每天 **UTC+8 09:00** 和 **21:00** 自动运行（对应 UTC 01:00 和 13:00），或可通过 `workflow_dispatch` 手动触发。
-
-### ⚙️ 配置 API Key（必需）
-
-为了启用 LLM 摘要功能，需要配置硅基流动的 API Key：
-
-1. 进入 GitHub 仓库页面
-2. 点击 **Settings** → **Secrets and variables** → **Actions**
-3. 点击 **New repository secret**
-4. 名称填写：`SILICONFLOW_API_KEY`
-5. 值填写：你的硅基流动 API Token
-6. 点击 **Add secret**
-
-配置完成后，工作流会自动使用该 Token 调用 deepseek-ai/DeepSeek-V3.2 模型生成摘要。
-
-**本地测试时**，需要设置环境变量：
-```bash
-export SILICONFLOW_API_KEY="your-api-key-here"
-npm start
-```
-
-或使用 `.env` 文件（需要安装 `dotenv` 包）。
-
-## 📝 输出示例
-
-每日生成的 Markdown 文件包含：
-
-```markdown
-# 🧠 科研 & 技术热点日报
-
-日期：2026-01-06
-生成时间：2026-01-06 09:00:00
-
-## 📝 今日总结
-
-根据今日收集的新闻，以下是主要技术趋势：
-
-1. **大模型性能突破**：多个研究团队在模型架构和训练方法上取得新进展...
-2. **RAG 技术优化**：检索增强生成在实际应用中的效果显著提升...
-3. **智能体生态**：AI Agent 框架和工具链日趋完善...
-
----
-
-## 🔥 AI / LLM
-
-- **OpenAI releases GPT-5.x update**
-  来源：OpenAI Blog
-  链接：https://openai.com/...
-
-## 🔥 Agent / 智能体
-
-- **New multi-agent framework released**
-  来源：arXiv cs.AI
-  链接：https://arxiv.org/...
-
-## 🔥 RAG / 检索增强生成
-
-- **Advanced RAG architecture improves accuracy**
-  来源：arXiv cs.IR
-  链接：https://arxiv.org/...
-
----
-_自动生成 · GitHub Actions_
-```
-
-## ⚙️ 高级配置
-
-### 自定义信息源
-
-在 `scripts/sources.js` 中可以自定义信息源和分类。
-
-### 调整 LLM 参数
-
-在 `scripts/generate-summary.js` 中可以调整模型参数（temperature, top_p 等）。
 
 ## 📄 License
 
