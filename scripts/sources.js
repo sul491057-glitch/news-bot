@@ -22,6 +22,8 @@ export const SOURCES = [
       { name: "arXiv cs.AI", url: "https://export.arxiv.org/rss/cs.AI", type: "arxiv" },
       { name: "arXiv cs.LG", url: "https://export.arxiv.org/rss/cs.LG", type: "arxiv" },
       { name: "OpenAI Blog", url: "https://openai.com/blog/rss.xml", type: "blog" },
+      { name: "Anthropic News", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", type: "blog" },
+      { name: "Anthropic Research", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", type: "blog" },
       { name: "DeepMind", url: "https://deepmind.google/rss.xml", type: "blog" },
       { name: "Google Research", url: "https://research.google/blog/rss", type: "blog" },
       { name: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", type: "blog" }
@@ -30,15 +32,12 @@ export const SOURCES = [
   {
     category: "Agent / 智能体",
     sources: [
-      { name: "arXiv cs.AI", url: "https://export.arxiv.org/rss/cs.AI", type: "arxiv" },
-      { name: "Google News - AI Agents", url: "https://news.google.com/rss/search?q=AI+agents+research", type: "news" },
-      { name: "Hacker News", url: "https://hnrss.org/frontpage", type: "news" }
+      { name: "Google News - AI Agents", url: "https://news.google.com/rss/search?q=AI+agents+research", type: "news" }
     ]
   },
   {
     category: "RAG / 检索增强生成",
     sources: [
-      { name: "arXiv cs.AI", url: "https://export.arxiv.org/rss/cs.AI", type: "arxiv" },
       { name: "arXiv cs.IR", url: "https://export.arxiv.org/rss/cs.IR", type: "arxiv" },
       { name: "Google News - RAG", url: "https://news.google.com/rss/search?q=RAG+retrieval+augmented+generation", type: "news" }
     ]
@@ -47,8 +46,14 @@ export const SOURCES = [
     category: "LLM / 大语言模型",
     sources: [
       { name: "arXiv cs.CL", url: "https://export.arxiv.org/rss/cs.CL", type: "arxiv" },
-      { name: "Google News - LLM", url: "https://news.google.com/rss/search?q=large+language+model+research", type: "news" },
-      { name: "OpenAI Blog", url: "https://openai.com/blog/rss.xml", type: "blog" }
+      { name: "Google News - LLM", url: "https://news.google.com/rss/search?q=large+language+model+research", type: "news" }
+    ]
+  },
+  {
+    category: "GitHub 热门开源",
+    sources: [
+      { name: "GitHub Trending (All)", url: "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", type: "blog" },
+      { name: "GitHub Trending (Python)", url: "https://mshibanami.github.io/GitHubTrendingRSS/daily/python.xml", type: "blog" }
     ]
   },
   {
@@ -60,13 +65,5 @@ export const SOURCES = [
       { name: "Rust Blog", url: "https://blog.rust-lang.org/feed.xml", type: "blog" },
       { name: "Hacker News", url: "https://hnrss.org/frontpage", type: "news" }
     ]
-  },
-  {
-    category: "工程 / 系统 / 工具",
-    sources: [
-      { name: "GitHub Blog", url: "https://github.blog/rss", type: "blog" },
-      { name: "Hacker News", url: "https://hnrss.org/frontpage", type: "news" }
-    ]
   }
 ];
-
