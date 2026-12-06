@@ -165,7 +165,7 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
   for (const block of newsData) {
     if (block.items.length === 0) continue;
     
-    block.items.slice(0, 5).forEach((item, idx) => {
+    block.items.slice(0, 8).forEach((item, idx) => {
       const content = item.fullContent || item.snippet || "";
       let trimmedContent = "";
       let contentType = "";

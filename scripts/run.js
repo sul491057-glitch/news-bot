@@ -38,7 +38,7 @@ const results = [];
 // 获取所有新闻
 for (const block of SOURCES) {
   console.log(`\n📂 Processing category: ${block.category}`);
-  const items = [];
+  const sourceBatches = [];
 
   for (const src of block.sources) {
     console.log(`  🔍 Fetching ${src.name} from ${src.url}...`);
@@ -103,7 +103,16 @@ for (const block of SOURCES) {
     });
     
     const fetchedItems = await Promise.all(contentPromises);
-    items.push(...fetchedItems);
+    sourceBatches.push(fetchedItems);
+  }
+
+  // 按信源轮询穿插排序，避免排在前面的单一信源占满分类名额
+  const items = [];
+  const maxBatchLen = Math.max(0, ...sourceBatches.map(b => b.length));
+  for (let i = 0; i < maxBatchLen; i++) {
+    for (const batch of sourceBatches) {
+      if (i < batch.length) items.push(batch[i]);
+    }
   }
 
   console.log(`  ✅ Category "${block.category}": collected ${items.length} items total`);

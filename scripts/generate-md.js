@@ -39,7 +39,7 @@ export function generateMarkdown(date, data, summary = null, timestamp = null, t
     if (block.items.length === 0) continue;
     
     md += `## 🔥 ${block.category}\n\n`;
-    for (const item of block.items.slice(0, 5)) {
+    for (const item of block.items.slice(0, 8)) {
       md += `- **${item.title}**  \n`;
       
       // 标注来源类型

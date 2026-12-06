@@ -17,6 +17,15 @@ export function isArxivSource(sourceName) {
 
 export const SOURCES = [
   {
+    category: "Google AI & 开发者生态",
+    sources: [
+      { name: "DeepMind", url: "https://deepmind.google/rss.xml", type: "blog" },
+      { name: "Google Research", url: "https://research.google/blog/rss", type: "blog" },
+      { name: "Google AI Blog", url: "https://blog.google/technology/ai/rss/", type: "blog" },
+      { name: "Google Developers Blog", url: "https://developers.googleblog.com/rss/", type: "blog" }
+    ]
+  },
+  {
     category: "AI / LLM",
     sources: [
       { name: "arXiv cs.AI", url: "https://export.arxiv.org/rss/cs.AI", type: "arxiv" },
@@ -24,10 +33,6 @@ export const SOURCES = [
       { name: "OpenAI Blog", url: "https://openai.com/blog/rss.xml", type: "blog" },
       { name: "Anthropic News", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", type: "blog" },
       { name: "Anthropic Research", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml", type: "blog" },
-      { name: "DeepMind", url: "https://deepmind.google/rss.xml", type: "blog" },
-      { name: "Google Research", url: "https://research.google/blog/rss", type: "blog" },
-      { name: "Google AI Blog", url: "https://blog.google/technology/ai/rss/", type: "blog" },
-      { name: "Google Developers Blog", url: "https://developers.googleblog.com/rss/", type: "blog" },
       { name: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", type: "blog" }
     ]
   },
