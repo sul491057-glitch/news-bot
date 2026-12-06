@@ -28,15 +28,16 @@ function formatEmailHtml(title, content) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/^### (.+)$/gm, "<h3 style='margin:14px 0 6px;color:#1f2937;'>$1</h3>")
-    .replace(/^## (.+)$/gm, "<h2 style='margin:18px 0 8px;color:#111827;border-bottom:1px solid #e5e7eb;padding-bottom:4px;'>$1</h2>")
+    .replace(/^### (.+)$/gm, "<h3 style='margin:16px 0 6px;color:#1f2937;font-size:16px;'>$1</h3>")
+    .replace(/^## (.+)$/gm, "<h2 style='margin:22px 0 10px;padding:8px 12px;background:#f3f4f6;border-left:4px solid #2563eb;border-radius:4px;color:#111827;font-size:17px;'>$1</h2>")
     .replace(/^# (.+)$/gm, "<h1 style='margin:16px 0 10px;color:#111827;font-size:20px;'>$1</h1>")
-    .replace(/(https?:\/\/[^\s<]+)/g, "<a href='$1' style='color:#2563eb;text-decoration:none;'>$1</a>")
+    .replace(/链接：(https?:\/\/[^\s<]+)/g, "<a href='$1' style='display:inline-block;margin-top:2px;color:#2563eb;font-weight:500;text-decoration:none;'>🔗 阅读原文</a>")
+    .replace(/(^|[\s(>])(https?:\/\/[^\s<]+)/g, "$1<a href='$2' style='color:#2563eb;text-decoration:none;'>🔗 查看链接</a>")
     .replace(/\n/g, "<br>");
 
   return `
-    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#374151;line-height:1.7;font-size:15px;">
-      <h2 style="color:#111827;margin-top:0;">${title}</h2>
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#374151;line-height:1.75;font-size:15px;">
+      <h2 style="color:#111827;margin-top:0;border-bottom:2px solid #e5e7eb;padding-bottom:8px;">${title}</h2>
       <div>${escaped}</div>
     </div>
   `;
