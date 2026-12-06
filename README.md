@@ -8,7 +8,7 @@
 - 📅 **双端存档阅读**：自动生成 `daily/YYYY-MM-DD-morning.md`（或 `-evening.md`）提交到仓库，并同步创建 GitHub Issue
 - 🔥 **高密度技术信源**：覆盖 OpenAI、Anthropic、Google（DeepMind / Research / AI Blog / Developers）、Hugging Face、GitHub Trending、Hacker News、Rust Blog 与 arXiv
 - 🧠 **多模型后端兼容**：优先使用 **DeepSeek 官方 API**（`deepseek-chat`），同时兼容硅基流动与任意 OpenAI 兼容接口（如本地 Ollama）
-- 📬 **可选多渠道推送（零额外 Token 消耗）**：支持 **QQ 邮箱 / 通用 SMTP**、**飞书群机器人**、**Telegram Bot**，未配置密钥时自动跳过
+- 📬 **可选多渠道推送（零额外 Token 消耗）**：支持 **QQ 邮箱 / 通用 SMTP**（HTML 排版完整日报）、**飞书群机器人**、**Telegram Bot**，未配置密钥时自动跳过
 
 ## 📂 项目结构
 
@@ -32,7 +32,8 @@ news-bot/
 
 ## 🔌 当前信息源
 
-- **AI / LLM**：`arXiv cs.AI`、`arXiv cs.LG`、`OpenAI Blog`、`Anthropic News`、`Anthropic Research`、`DeepMind`、`Google Research`、`Google AI Blog`、`Google Developers Blog`、`Hugging Face Blog`
+- **Google AI & 开发者生态**：`DeepMind`、`Google Research`、`Google AI Blog`、`Google Developers Blog`
+- **AI / LLM**：`arXiv cs.AI`、`arXiv cs.LG`、`OpenAI Blog`、`Anthropic News`、`Anthropic Research`、`Hugging Face Blog`
 - **Agent / 智能体**：`Google News - AI Agents`
 - **RAG / 检索增强生成**：`arXiv cs.IR`、`Google News - RAG`
 - **LLM / 大语言模型**：`arXiv cs.CL`、`Google News - LLM`
