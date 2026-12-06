@@ -1,4 +1,5 @@
 import fetch from "node-fetch";
+import nodemailer from "nodemailer";
 
 /**
  * 按最大长度切分长文本，优先在换行处断开
@@ -16,6 +17,28 @@ function splitMessage(text, maxLength = 3800) {
   }
   if (remaining.length > 0) chunks.push(remaining);
   return chunks;
+}
+
+/**
+ * 将纯文本/简单 Markdown 转为适合邮件阅读的 HTML
+ */
+function formatEmailHtml(title, content) {
+  const escaped = content
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/^### (.+)$/gm, "<h3 style='margin:14px 0 6px;color:#1f2937;'>$1</h3>")
+    .replace(/^## (.+)$/gm, "<h2 style='margin:18px 0 8px;color:#111827;border-bottom:1px solid #e5e7eb;padding-bottom:4px;'>$1</h2>")
+    .replace(/^# (.+)$/gm, "<h1 style='margin:16px 0 10px;color:#111827;font-size:20px;'>$1</h1>")
+    .replace(/\n/g, "<br>");
+
+  return `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:720px;margin:0 auto;padding:20px;color:#374151;line-height:1.7;font-size:15px;">
+      <h2 style="color:#111827;margin-top:0;">${title}</h2>
+      <div>${escaped}</div>
+    </div>
+  `;
 }
 
 /**
@@ -67,15 +90,43 @@ async function sendTelegram(botToken, chatId, title, content) {
 }
 
 /**
+ * 通过 SMTP 推送到邮箱（默认适配 QQ 邮箱 smtp.qq.com:465）
+ */
+async function sendEmail({ user, pass, to, host, port }, title, content) {
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass }
+  });
+
+  await transporter.sendMail({
+    from: `"AI 日报机器人" <${user}>`,
+    to: to || user,
+    subject: title,
+    text: `${title}\n\n${content}`,
+    html: formatEmailHtml(title, content)
+  });
+}
+
+/**
  * 发送可选的多渠道通知（零额外 Token 消耗）
  */
 export async function sendNotifications({ today, timeSlotLabel, summary, filename }) {
   const feishuWebhook = process.env.FEISHU_WEBHOOK;
   const tgBotToken = process.env.TG_BOT_TOKEN;
   const tgChatId = process.env.TG_CHAT_ID;
+  const emailUser = process.env.EMAIL_USER;
+  const emailPass = process.env.EMAIL_PASS;
+  const emailTo = process.env.EMAIL_TO || emailUser;
+  const emailHost = process.env.EMAIL_HOST || "smtp.qq.com";
+  const emailPort = Number(process.env.EMAIL_PORT || 465);
 
-  if (!feishuWebhook && !(tgBotToken && tgChatId)) {
-    console.log("ℹ️  未配置 FEISHU_WEBHOOK 或 TG_BOT_TOKEN/TG_CHAT_ID，跳过消息推送");
+  const hasEmail = Boolean(emailUser && emailPass);
+  const hasTelegram = Boolean(tgBotToken && tgChatId);
+
+  if (!feishuWebhook && !hasTelegram && !hasEmail) {
+    console.log("ℹ️  未配置任何推送渠道，跳过消息推送");
     return;
   }
 
@@ -93,12 +144,25 @@ export async function sendNotifications({ today, timeSlotLabel, summary, filenam
     }
   }
 
-  if (tgBotToken && tgChatId) {
+  if (hasTelegram) {
     try {
       await sendTelegram(tgBotToken, tgChatId, title, body);
       console.log("✅ Telegram 推送成功");
     } catch (err) {
       console.error("⚠️  Telegram 推送失败（不影响日报归档）:", err.message);
+    }
+  }
+
+  if (hasEmail) {
+    try {
+      await sendEmail(
+        { user: emailUser, pass: emailPass, to: emailTo, host: emailHost, port: emailPort },
+        title,
+        body
+      );
+      console.log(`✅ 邮件推送成功 -> ${emailTo}`);
+    } catch (err) {
+      console.error("⚠️  邮件推送失败（不影响日报归档）:", err.message);
     }
   }
 }
