@@ -2,7 +2,7 @@ name: Daily Research & Tech Digest
 
 on:
   schedule:
-    - cron: "15 0 * * *"  # UTC 00:15 (UTC+8 08:15) - 避开整点拥堵，每天早上8点15分
+    - cron: "37 0 * * *"  # UTC 00:37 (UTC+8 08:37) - 避开整点/整刻拥堵，每天早上8点37分
     #- cron: "0 9 * * *"  # UTC 9:00 (UTC+8 17:00) - 晚上5点
   workflow_dispatch:
 
