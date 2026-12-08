@@ -32,6 +32,7 @@ news-bot/
 
 ## 🔌 当前信息源
 
+- **Google Antigravity 官方动态**：`Antigravity Changelog`、`Antigravity Blog`
 - **Google AI & 开发者生态**：`DeepMind`、`Google Research`、`Google AI Blog`、`Google Developers Blog`
 - **AI / LLM**：`arXiv cs.AI`、`arXiv cs.LG`、`OpenAI Blog`、`Anthropic News`、`Anthropic Research`、`Hugging Face Blog`
 - **Agent / 智能体**：`Google News - AI Agents`

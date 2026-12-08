@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc.js";
 import timezone from "dayjs/plugin/timezone.js";
 import { SOURCES, canFetchFullText, isArxivSource } from "./sources.js";
-import { fetchRSS } from "./fetch-rss.js";
+import { fetchRSS, fetchAntigravityChangelog } from "./fetch-rss.js";
 import { fetchArticleContent } from "./fetch-content.js";
 import { generateMarkdown } from "./generate-md.js";
 import { generateSummary } from "./generate-summary.js";
@@ -42,7 +42,9 @@ for (const block of SOURCES) {
 
   for (const src of block.sources) {
     console.log(`  🔍 Fetching ${src.name} from ${src.url}...`);
-    const feed = await fetchRSS(src.url);
+    const feed = src.type === "antigravity-changelog"
+      ? await fetchAntigravityChangelog(src.url)
+      : await fetchRSS(src.url);
     if (!feed) {
       console.log(`  ⚠️  Failed to fetch from ${src.name}`);
       continue;

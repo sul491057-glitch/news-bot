@@ -17,6 +17,13 @@ export function isArxivSource(sourceName) {
 
 export const SOURCES = [
   {
+    category: "Google Antigravity 官方动态",
+    sources: [
+      { name: "Antigravity Changelog", url: "https://antigravity.google/docs/changelog/", type: "antigravity-changelog" },
+      { name: "Antigravity Blog", url: "https://antigravity.google/blog/rss.xml", type: "blog" }
+    ]
+  },
+  {
     category: "Google AI & 开发者生态",
     sources: [
       { name: "DeepMind", url: "https://deepmind.google/rss.xml", type: "blog" },
