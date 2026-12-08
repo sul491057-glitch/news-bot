@@ -33,6 +33,40 @@ console.log(`📰 科研 & 技术热点日报 - ${today} ${timeSlotLabel}`);
 console.log(`⏰ 开始时间: ${beijingTime.format('YYYY-MM-DD HH:mm:ss')} (UTC+8)`);
 console.log(`${'='.repeat(60)}\n`);
 
+const dailyDir = path.join(process.cwd(), "daily");
+const filename = `${today}-${timeSlot}.md`;
+
+/**
+ * 加载最近 N 份历史日报中已推送过的链接，用于跨天自动去重
+ */
+function loadRecentLinks(dir, currentFile, maxFiles = 3) {
+  const links = new Set();
+  if (!fs.existsSync(dir)) return links;
+
+  const files = fs.readdirSync(dir)
+    .filter(f => f.endsWith(".md") && f !== currentFile)
+    .sort()
+    .reverse()
+    .slice(0, maxFiles);
+
+  for (const file of files) {
+    try {
+      const text = fs.readFileSync(path.join(dir, file), "utf-8");
+      const matches = text.match(/https?:\/\/[^\s)<>"]+/g) || [];
+      for (const m of matches) {
+        links.add(m.replace(/[.,;!?]+$/, ""));
+      }
+    } catch (e) {
+      console.warn(`⚠️  读取历史文件 ${file} 失败:`, e.message);
+    }
+  }
+  return links;
+}
+
+const recentLinks = loadRecentLinks(dailyDir, filename, 3);
+const seenInRun = new Set();
+console.log(`🧹 已加载最近 3 份历史日报链接共 ${recentLinks.size} 条，用于跨天去重\n`);
+
 const results = [];
 
 // 获取所有新闻
@@ -54,10 +88,23 @@ for (const block of SOURCES) {
     const feedItems = feed.items || [];
     console.log(`  ✓ Successfully fetched: "${feedTitle}" (${feedItems.length} items)`);
 
+    // 过滤近 3 天历史日报与本次运行中已出现过的重复链接
+    const freshItems = feedItems.filter(i => {
+      const link = (i.link || "").trim();
+      if (!link) return true;
+      if (recentLinks.has(link) || seenInRun.has(link)) return false;
+      seenInRun.add(link);
+      return true;
+    });
+    const skippedCount = feedItems.length - freshItems.length;
+    if (skippedCount > 0) {
+      console.log(`  🧹 已过滤 ${skippedCount} 条重复/近 3 天已推送链接`);
+    }
+
     // 根据源类型决定抓取数量：arXiv 抓2个（补充型），其他抓3-5个（稳定输出）
     const isArxiv = isArxivSource(src.name);
     const maxItems = isArxiv ? 2 : (src.type === 'blog' ? 4 : 3);
-    const selectedItems = feedItems.slice(0, maxItems);
+    const selectedItems = freshItems.slice(0, maxItems);
     
     console.log(`  📰 Selected ${selectedItems.length} items (${isArxiv ? 'arXiv补充型' : '稳定输出型'}):`);
     
@@ -150,15 +197,12 @@ try {
 
 // 生成 Markdown
 const md = generateMarkdown(today, results, summary, timestamp, timeSlotLabel);
-const dailyDir = path.join(process.cwd(), "daily");
 
 // Ensure daily directory exists
 if (!fs.existsSync(dailyDir)) {
   fs.mkdirSync(dailyDir, { recursive: true });
 }
 
-// 生成文件名：YYYY-MM-DD-morning.md 或 YYYY-MM-DD-evening.md
-const filename = `${today}-${timeSlot}.md`;
 const out = path.join(dailyDir, filename);
 fs.writeFileSync(out, md, "utf-8");
 

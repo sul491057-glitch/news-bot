@@ -56,7 +56,7 @@ async function callLLMAPI(client, llmConfig, prompt, attempt = 1) {
         }
       ],
       stream: false,
-      max_tokens: llmConfig.isSiliconFlow ? 32767 : 4096,
+      max_tokens: llmConfig.isSiliconFlow ? 32767 : 8192,
       temperature: 0.5,
       top_p: 0.7,
       frequency_penalty: 0.5,
@@ -144,16 +144,28 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
 
   const basePromptSuffix = `
 
-请为以上新闻生成一份详实、有重点的今日总结。注意**根据今天实际抓取到的新闻密度动态调整各部分篇幅与小节数量**：哪块热点集中（例如某天 Google AI/开发者生态、OpenAI/Anthropic、GitHub 热门开源或前沿论文有重磅更新）就多拆几条深入展开，没有实质亮点的方向一带而过或略写，不必平均用力。整体结构可包含：
-1. 今日核心热点与技术突破（按当天实际重要程度动态分点，每点点明具体项目名、模型或技术细节）
-2. 值得跟进的开源项目与工程实践
-3. 趋势研判与分角色建议（开发者 / 研究人员 / 学生，有针对性地给干货）
+请将以上新鲜抓取的科研与技术新闻，整理成一份**三段式超长深度中文精读日报**（4000~5500 字左右，充分展开，不要惜字如金、不要只挑三五条一笔带过）。
 
-要求：语言专业、信息密度高，可以有趣味性，但必须严格符合事实，用通俗易懂的语言。用中文输出，1200-2000字左右，根据当日干货量灵活调整。
-不要使用 GitHub @username 格式（会触发通知）；需要点名时请写全名或不带 @ 的用户名。`;
+请严格按以下结构组织输出：
+## ⚡ 今日核心速览
+用 3~5 条精炼的一句话总结今天全网最重磅的技术信号与主线，方便读者 30 秒抓住全局。
+
+## 🚀 Google & Antigravity 专属追踪
+专门汇总今天「Google Antigravity 官方动态」（版本更新日志、博客）以及「Google AI & 开发者生态」（DeepMind、Google Research、Google AI Blog、Google Developers）的最新内容，详细拆解版本号、新特性、底层技术原理与开发者影响。如果今天这两类确实没有抓取到新条目，请明确写一句「今日暂无新动态（近 3 天已推送内容已自动去重）」，切勿编造。
+
+## 🔬 各技术板块深度中文解读
+根据今天实际抓取到的新闻密度**动态划分小节并分配篇幅**（例如：前沿模型与实验室动态 OpenAI / Anthropic / Hugging Face、GitHub 热门开源项目精选、Agent 与 RAG 工程实践、系统编程与 arXiv 硬核论文等）。每条重点新闻都要讲透：**具体项目/论文名称、解决了什么痛点、核心技术方案/亮点是什么、为什么值得关注**，尽量覆盖所有有价值的新条目，不要互相挤占。
+
+## 🧭 趋势研判与分角色行动建议
+先用 1~2 段提炼今天背后的行业共性趋势，再分别给**开发者 / 研究人员 / 学生**提供具体可落地的上手或研究建议。
+
+要求：
+1. 全程使用专业、清晰、信息密度高的中文撰写，可带一点工程师视角的犀利点评，但必须严格忠于给定素材，绝不虚构未出现的新闻或数据。
+2. 总字数控制在 **4000~5500 字**左右（若当天新条目偏少则据实缩减，绝不注水）。
+3. 不要使用 GitHub @username 格式（会触发通知）；需要点名时请写全名或不带 @ 的用户名。`;
 
   const basePromptLength = basePromptPrefix.length + basePromptSuffix.length;
-  const MAX_TOTAL_LENGTH = 36000;
+  const MAX_TOTAL_LENGTH = 80000;
   const availableLength = MAX_TOTAL_LENGTH - basePromptLength;
 
   console.log(`   📏 基础提示词长度: ${basePromptLength} 字符`);
@@ -170,9 +182,9 @@ export async function generateSummary(newsData, timestamp, maxRetries = 5) {
       let contentType = "";
       
       if (content && content.trim().length > 50) {
-        // 初始限制内容长度
-        trimmedContent = content.length > 800 
-          ? content.substring(0, 800).trim() + '...'
+        // 放宽单条内容限制，减少信息截断
+        trimmedContent = content.length > 1500 
+          ? content.substring(0, 1500).trim() + '...'
           : content.trim();
         trimmedContent = trimmedContent.replace(/\n/g, ' ');
         contentType = item.contentType === 'fulltext' ? '全文' : 'RSS摘要';

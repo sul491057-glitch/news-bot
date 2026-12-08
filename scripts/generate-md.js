@@ -31,14 +31,20 @@ export function generateMarkdown(date, data, summary = null, timestamp = null, t
 
   // 如果有摘要，放在最前面
   if (summary) {
-    md += `## 📝 今日总结\n\n${summary}\n\n---\n\n`;
+    md += `${summary}\n\n---\n\n`;
   }
 
-  // 新闻列表
+  // 底部精简原文索引
+  md += `## 📚 精简原文索引\n\n`;
+
   for (const block of data) {
-    if (block.items.length === 0) continue;
-    
-    md += `## 🔥 ${block.category}\n\n`;
+    md += `### 🔥 ${block.category}\n\n`;
+
+    if (block.items.length === 0) {
+      md += `_今日暂无新动态（近 3 天已推送内容已自动去重）_\n\n`;
+      continue;
+    }
+
     for (const item of block.items.slice(0, 8)) {
       md += `- **${item.title}**  \n`;
       
@@ -50,15 +56,13 @@ export function generateMarkdown(date, data, summary = null, timestamp = null, t
       
       md += `  来源：${item.source} (${sourceTypeLabel})  \n`;
       
-      // 如果有摘要，显示摘要
+      // 精简一句话预览，避免邮件底部过于冗长
       const content = item.fullContent || item.snippet;
       if (content && content.trim().length > 0) {
-        const contentType = item.contentType === 'fulltext' ? '全文' : 'RSS摘要';
-        // 限制摘要长度
-        const preview = content.length > 500 
-          ? content.substring(0, 500).trim() + '...'
+        const preview = content.length > 180 
+          ? content.substring(0, 180).trim() + '...'
           : content.trim();
-        md += `  摘要（${contentType}）：${preview.replace(/\n/g, ' ')}\n`;
+        md += `  简述：${preview.replace(/\n/g, ' ')}\n`;
       }
       
       md += `  链接：${item.link}\n\n`;

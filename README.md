@@ -4,11 +4,12 @@
 
 ## ✨ 功能特性
 
-- 🤖 **全自动定时运行**：每天 **UTC+8 08:00**（UTC `00:00`）自动运行，支持 `workflow_dispatch` 手动触发
-- 📅 **双端存档阅读**：自动生成 `daily/YYYY-MM-DD-morning.md`（或 `-evening.md`）提交到仓库，并同步创建 GitHub Issue
-- 🔥 **高密度技术信源**：覆盖 OpenAI、Anthropic、Google（DeepMind / Research / AI Blog / Developers）、Hugging Face、GitHub Trending、Hacker News、Rust Blog 与 arXiv
-- 🧠 **多模型后端兼容**：优先使用 **DeepSeek 官方 API**（`deepseek-chat`），同时兼容硅基流动与任意 OpenAI 兼容接口（如本地 Ollama）
-- 📬 **可选多渠道推送（零额外 Token 消耗）**：支持 **QQ 邮箱 / 通用 SMTP**（HTML 排版完整日报）、**飞书群机器人**、**Telegram Bot**，未配置密钥时自动跳过
+- 🤖 **全自动定时运行**：每天 **UTC+8 08:37**（UTC `00:37`，错峰避开整点拥堵）自动运行，支持 `workflow_dispatch` 手动触发
+- 📅 **三段式超长深度精读**：每日生成 `4000~5500` 字三段式中文精读（顶部今日核心速览 → 中部 Google & Antigravity 专属追踪 + 各技术板块深度解读 → 底部精简原文索引），并自动存档至 `daily/` 与 GitHub Issues
+- 🧹 **跨天自动去重**：抓取时自动比对最近 3 份历史日报链接，过滤已推旧文章，低频源无更新时自动提示「今日暂无新动态」
+- 🔥 **高密度技术信源**：覆盖 Google Antigravity（Changelog + Blog）、Google（DeepMind / Research / AI Blog / Developers）、OpenAI、Anthropic、Hugging Face、GitHub Trending、Hacker News、Rust Blog 与 arXiv
+- 🧠 **多模型后端兼容**：优先使用 **DeepSeek 官方 API**（`deepseek-chat`，输入上限 80,000 字符 / 输出 `max_tokens: 8192`），同时兼容硅基流动与任意 OpenAI 兼容接口（如本地 Ollama）
+- 📬 **可选多渠道推送（零额外 Token 消耗）**：支持 **QQ 邮箱 / 通用 SMTP**（HTML 排版完整日报 + `🔗 阅读原文` 短链接）、**飞书群机器人**、**Telegram Bot**，未配置密钥时自动跳过
 
 ## 📂 项目结构
 
