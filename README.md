@@ -4,7 +4,7 @@
 
 ## ✨ 功能特性
 
-- 🤖 **全自动定时运行**：每天 **UTC+8 08:37**（UTC `00:37`，错峰避开整点拥堵）自动运行，支持 `workflow_dispatch` 手动触发
+- 🤖 **全自动精准定时运行**：由外部 `cron-job.org` 每天 **UTC+8 08:00** 精准调用 GitHub `workflow_dispatch` 触发，彻底避开 GitHub 内置 `schedule` 延迟或漏触发
 - 📅 **三段式超长深度精读**：每日生成 `4000~5500` 字三段式中文精读（顶部今日核心速览 → 中部 Google & Antigravity 专属追踪 + 各技术板块深度解读 → 底部精简原文索引），并自动存档至 `daily/` 与 GitHub Issues
 - 🧹 **跨天自动去重**：抓取时自动比对最近 3 份历史日报链接，过滤已推旧文章，低频源无更新时自动提示「今日暂无新动态」
 - 🔥 **高密度技术信源**：覆盖 Google Antigravity（Changelog + Blog）、Google（DeepMind / Research / AI Blog / Developers）、OpenAI、Anthropic、Hugging Face、GitHub Trending、Hacker News、Rust Blog 与 arXiv
