@@ -2,6 +2,12 @@
 
 基于 GitHub Actions 的自动化 AI & 科研技术日报系统：每日定时抓取一线实验室博客、GitHub 热门开源与前沿论文，调用 DeepSeek API 生成中文技术总结，并自动完成仓库 Markdown 归档、GitHub Issue 发布与多渠道消息推送。
 
+## 🏗️ 系统架构
+
+![news-bot 架构框架图](assets/news-bot-architecture.svg)
+
+五层流水线：触发层 → 抓取层 → 筛选层 → 生成层 → 分发层。无自有服务器，GitHub Actions 是算力，仓库本身是数据库，Issue 是分发渠道，每一层失败都降级、不中断整份日报。
+
 ## ✨ 功能特性
 
 - 🤖 **全自动精准定时运行**：由外部 `cron-job.org` 每天 **UTC+8 08:00** 精准调用 GitHub `workflow_dispatch` 触发，彻底避开 GitHub 内置 `schedule` 延迟或漏触发
@@ -26,6 +32,8 @@ news-bot/
 │   ├── generate-md.js         # Markdown 报告生成器
 │   ├── notify.js              # 多渠道推送模块（QQ 邮箱 / 飞书 / Telegram）
 │   └── run.js                 # 主执行入口
+├── assets/
+│   └── news-bot-architecture.svg  # 系统架构框架图
 ├── daily/                     # 每日日报 Markdown 归档目录
 ├── package.json
 └── README.md

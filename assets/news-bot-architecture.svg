@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1310" viewBox="0 0 1680 1310">
+<rect width="1680" height="1310" fill="#f7f8fa"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a3"/></marker></defs>
+<text x="840.0" y="60" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="42" font-weight="bold" fill="#1f2733">news-bot 架构框架图</text>
+<text x="840.0" y="96" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="23" fill="#68707d">xiaosus001/news-bot · 科研与技术热点日报机器人 · 五层流水线</text>
+<rect x="40" y="118" width="1600" height="196" rx="18" fill="#fdf1e2" stroke="#dd7a1f" stroke-width="1.6"/>
+<path d="M58,118 h92 v196 h-92 a18,18 0 0 1 -18,-18 v-160 a18,18 0 0 1 18,-18 z" fill="#dd7a1f"/>
+<text x="95" y="216.0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="6">触发层</text>
+<rect x="185.0" y="146" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#dd7a1f" stroke-width="2.2"/>
+<text x="342.125" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9a520e">cron-job.org</text>
+<text x="342.125" y="236" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">每天 08:00 北京时间</text>
+<text x="342.125" y="267" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">外部定时器，准时触发</text>
+<line x1="506.25" y1="216.0" x2="548.25" y2="216.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="555.25" y="146" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#dd7a1f" stroke-width="2.2"/>
+<text x="712.375" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9a520e">GitHub API</text>
+<text x="712.375" y="236" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">workflow_dispatch</text>
+<text x="712.375" y="267" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">用 token 触发工作流</text>
+<line x1="876.5" y1="216.0" x2="918.5" y2="216.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="925.5" y="146" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#dd7a1f" stroke-width="2.2"/>
+<text x="1082.625" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9a520e">GitHub Actions</text>
+<text x="1082.625" y="236" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">ubuntu + Node 20</text>
+<text x="1082.625" y="267" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">Secrets 注入 API Key</text>
+<line x1="1246.75" y1="216.0" x2="1288.75" y2="216.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="1295.75" y="146" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#dd7a1f" stroke-width="2.2"/>
+<text x="1452.875" y="196" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9a520e">scripts/run.js</text>
+<text x="1452.875" y="236" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">主流程入口</text>
+<text x="1452.875" y="267" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">15 分钟超时上限</text>
+<line x1="840.0" y1="319" x2="840.0" y2="347" stroke="#8a93a3" stroke-width="3.6" marker-end="url(#arr)"/>
+<rect x="40" y="352" width="1600" height="196" rx="18" fill="#e9f0fd" stroke="#2e6fd8" stroke-width="1.6"/>
+<path d="M58,352 h92 v196 h-92 a18,18 0 0 1 -18,-18 v-160 a18,18 0 0 1 18,-18 z" fill="#2e6fd8"/>
+<text x="95" y="450.0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="6">抓取层</text>
+<rect x="185.0" y="380" width="437.6666666666667" height="140" rx="14" fill="#ffffff" stroke="#2e6fd8" stroke-width="2.2"/>
+<text x="403.83333333333337" y="430" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#1c4c99">sources.js 信源配置</text>
+<text x="403.83333333333337" y="470" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">8 分类 · 24 个信源</text>
+<text x="403.83333333333337" y="501" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">官方 RSS + 社区镜像 + 搜索源</text>
+<line x1="629.6666666666667" y1="450.0" x2="671.6666666666667" y2="450.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="678.6666666666667" y="380" width="437.6666666666667" height="140" rx="14" fill="#ffffff" stroke="#2e6fd8" stroke-width="2.2"/>
+<text x="897.5000000000001" y="430" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#1c4c99">fetch-rss.js 抓 RSS</text>
+<text x="897.5000000000001" y="470" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">rss-parser 解析 XML 清单</text>
+<text x="897.5000000000001" y="501" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">10 秒超时，失败跳过该源</text>
+<line x1="1123.3333333333335" y1="450.0" x2="1165.3333333333335" y2="450.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="1172.3333333333335" y="380" width="437.6666666666667" height="140" rx="14" fill="#ffffff" stroke="#2e6fd8" stroke-width="2.2"/>
+<text x="1391.1666666666667" y="430" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#1c4c99">特殊适配器</text>
+<text x="1391.1666666666667" y="470" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">Antigravity 没有 RSS</text>
+<text x="1391.1666666666667" y="501" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">cheerio 抠 HTML 转 RSS 结构</text>
+<line x1="840.0" y1="553" x2="840.0" y2="581" stroke="#8a93a3" stroke-width="3.6" marker-end="url(#arr)"/>
+<rect x="40" y="586" width="1600" height="196" rx="18" fill="#e3f4ef" stroke="#12947a" stroke-width="1.6"/>
+<path d="M58,586 h92 v196 h-92 a18,18 0 0 1 -18,-18 v-160 a18,18 0 0 1 18,-18 z" fill="#12947a"/>
+<text x="95" y="684.0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="6">筛选层</text>
+<rect x="185.0" y="614" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#12947a" stroke-width="2.2"/>
+<text x="342.125" y="664" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#0b6352">跨天去重</text>
+<text x="342.125" y="704" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">读近 3 份历史日报</text>
+<text x="342.125" y="735" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">抽全部链接建 Set 过滤</text>
+<line x1="506.25" y1="684.0" x2="548.25" y2="684.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="555.25" y="614" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#12947a" stroke-width="2.2"/>
+<text x="712.375" y="664" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#0b6352">配额 + 穿插</text>
+<text x="712.375" y="704" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">arXiv 2 · 博客 4 · 其他 3</text>
+<text x="712.375" y="735" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">多源轮询，防一家占满</text>
+<line x1="876.5" y1="684.0" x2="918.5" y2="684.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="925.5" y="614" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#12947a" stroke-width="2.2"/>
+<text x="1082.625" y="664" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#0b6352">内容深度策略</text>
+<text x="1082.625" y="704" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">默认只用 RSS 摘要</text>
+<text x="1082.625" y="735" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">白名单 3 域名才抓全文</text>
+<line x1="1246.75" y1="684.0" x2="1288.75" y2="684.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="1295.75" y="614" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#12947a" stroke-width="2.2"/>
+<text x="1452.875" y="664" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#0b6352">fetch-content.js</text>
+<text x="1452.875" y="704" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">cheerio 按选择器抠正文</text>
+<text x="1452.875" y="735" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">截断至 5000 字</text>
+<line x1="840.0" y1="787" x2="840.0" y2="815" stroke="#8a93a3" stroke-width="3.6" marker-end="url(#arr)"/>
+<rect x="40" y="820" width="1600" height="196" rx="18" fill="#f1ebfa" stroke="#7c4dbd" stroke-width="1.6"/>
+<path d="M58,820 h92 v196 h-92 a18,18 0 0 1 -18,-18 v-160 a18,18 0 0 1 18,-18 z" fill="#7c4dbd"/>
+<text x="95" y="918.0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="6">生成层</text>
+<rect x="185.0" y="848" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#7c4dbd" stroke-width="2.2"/>
+<text x="342.125" y="898" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#553184">generate-summary.js</text>
+<text x="342.125" y="938" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">Prompt 拼装</text>
+<text x="342.125" y="969" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">8 万字符预算，等比缩减</text>
+<line x1="506.25" y1="918.0" x2="548.25" y2="918.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="555.25" y="848" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#7c4dbd" stroke-width="2.2"/>
+<text x="712.375" y="898" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#553184">DeepSeek API</text>
+<text x="712.375" y="938" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">deepseek-chat 模型</text>
+<text x="712.375" y="969" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">OpenAI 兼容协议，可换模型</text>
+<line x1="876.5" y1="918.0" x2="918.5" y2="918.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="925.5" y="848" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#7c4dbd" stroke-width="2.2"/>
+<text x="1082.625" y="898" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#553184">容错重试</text>
+<text x="1082.625" y="938" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">失败重试 5 次，指数退避</text>
+<text x="1082.625" y="969" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">全挂则降级：无精读版</text>
+<line x1="1246.75" y1="918.0" x2="1288.75" y2="918.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="1295.75" y="848" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#7c4dbd" stroke-width="2.2"/>
+<text x="1452.875" y="898" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#553184">四段式精读日报</text>
+<text x="1452.875" y="938" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">4000~5500 字中文</text>
+<text x="1452.875" y="969" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">速览 · 专属 · 深度 · 趋势</text>
+<line x1="840.0" y1="1021" x2="840.0" y2="1049" stroke="#8a93a3" stroke-width="3.6" marker-end="url(#arr)"/>
+<rect x="40" y="1054" width="1600" height="196" rx="18" fill="#fdeaf0" stroke="#d84a6b" stroke-width="1.6"/>
+<path d="M58,1054 h92 v196 h-92 a18,18 0 0 1 -18,-18 v-160 a18,18 0 0 1 18,-18 z" fill="#d84a6b"/>
+<text x="95" y="1152.0" text-anchor="middle" dominant-baseline="central" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="30" font-weight="bold" fill="#ffffff" letter-spacing="6">分发层</text>
+<rect x="185.0" y="1082" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#d84a6b" stroke-width="2.2"/>
+<text x="342.125" y="1132" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9c2c47">generate-md.js</text>
+<text x="342.125" y="1172" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">精读 + 原文索引</text>
+<text x="342.125" y="1203" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">中和 @ 提及，防误通知</text>
+<line x1="506.25" y1="1152.0" x2="548.25" y2="1152.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="555.25" y="1082" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#d84a6b" stroke-width="2.2"/>
+<text x="712.375" y="1132" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9c2c47">daily/日期-morning.md</text>
+<text x="712.375" y="1172" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">commit 推回仓库</text>
+<text x="712.375" y="1203" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">仓库本身就是数据库</text>
+<line x1="876.5" y1="1152.0" x2="918.5" y2="1152.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="925.5" y="1082" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#d84a6b" stroke-width="2.2"/>
+<text x="1082.625" y="1132" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9c2c47">GitHub Issue</text>
+<text x="1082.625" y="1172" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">gh issue create 发布</text>
+<text x="1082.625" y="1203" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">标签不存在自动创建</text>
+<line x1="1246.75" y1="1152.0" x2="1288.75" y2="1152.0" stroke="#8a93a3" stroke-width="3.2" marker-end="url(#arr)"/>
+<rect x="1295.75" y="1082" width="314.25" height="140" rx="14" fill="#ffffff" stroke="#d84a6b" stroke-width="2.2"/>
+<text x="1452.875" y="1132" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="27" font-weight="bold" fill="#9c2c47">notify.js 可选推送</text>
+<text x="1452.875" y="1172" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">飞书 · Telegram</text>
+<text x="1452.875" y="1203" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="21.5" fill="#3d4654">QQ 邮箱 SMTP，各自容错</text>
+<text x="840.0" y="1286" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans CJK JP',sans-serif" font-size="22.5" fill="#68707d">无自有服务器：Actions 是算力 · 仓库是数据库 · Issue 是分发渠道 —— 每一层失败都降级，不中断整份日报</text>
+</svg>
